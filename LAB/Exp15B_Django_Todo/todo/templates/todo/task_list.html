@@ -1,0 +1,37 @@
+
+{% extends 'todo/base.html' %}
+
+{% block title %}My Tasks{% endblock %}
+
+{% block content %}
+
+<h2>My Tasks</h2>
+
+<a href="{% url 'add_task' %}">Add New Task</a>
+
+{% for task in tasks %}
+    <div>
+        {% if task.completed %}
+            <del>{{ task.title }}</del>
+            <p>Completed</p>
+        {% else %}
+            {{ task.title }}
+            <p>Pending</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'toggle_task' task.id %}">
+            {% csrf_token %}
+            <button type="submit">Toggle Status</button>
+        </form>
+
+        <form method="POST" action="{% url 'delete_task' task.id %}">
+            {% csrf_token %}
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    <hr>
+{% empty %}
+    <p>No tasks yet. Add your first task!</p>
+{% endfor %}
+
+{% endblock %}

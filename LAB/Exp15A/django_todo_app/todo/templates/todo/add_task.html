@@ -1,0 +1,45 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Task</title>
+    <link rel="stylesheet" href="{% static 'todo/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'task_list' %}">Home</a>
+        <a href="{% url 'add_task' %}">Add New Task</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <div class="container">
+        <h1>Add a New Task</h1>
+        <p>What would you like to accomplish?</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter your task..."
+                maxlength="200"
+                required
+            >
+
+            <button type="submit">Add Task</button>
+        </form>
+
+        <p class="back-link">
+            <a href="{% url 'task_list' %}">
+                ← Back to To-Do List
+            </a>
+        </p>
+    </div>
+
+</body>
+</html>

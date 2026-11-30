@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Experiment 07 & 08</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="heading">JavaScript Experiment</h1>
+    <p id="message">Welcome to DOM Manipulation!</p>
+
+    <button id="changeBtn">Change Text</button>
+    <button id="colorBtn">Change Color</button>
+    <button id="countBtn">Click Me</button>
+
+    <p>Button clicked: <span id="count">0</span> times</p>
+
+    <script>
+        // ES6: let and const
+        const heading = document.getElementById("heading");
+        let clicks = 0;
+
+        // ES6: Arrow function
+        const changeText = () => {
+            heading.textContent = "Text Changed Successfully!";
+            document.getElementById("message").textContent =
+                "DOM manipulation is working!";
+        };
+
+        // Event handling
+        document.getElementById("changeBtn")
+            .addEventListener("click", changeText);
+
+        // DOM + CSS manipulation
+        document.getElementById("colorBtn")
+            .addEventListener("click", () => {
+                heading.style.color = "blue";
+                heading.style.backgroundColor = "lightyellow";
+            });
+
+        // Event handling + counter
+        document.getElementById("countBtn")
+            .addEventListener("click", () => {
+                clicks++;
+                document.getElementById("count").textContent = clicks;
+            });
+
+        
+    </script>
+
+</body>
+</html>

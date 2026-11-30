@@ -1,0 +1,99 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    margin: 0;
+    color: #1e293b;
+}
+
+.navbar {
+    background-color: #263b60;
+    padding: 18px 30px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 22px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+h1 {
+    color: #263b60;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+.task-list li {
+    margin: 15px 0;
+    padding: 14px;
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+.task-actions {
+    margin-top: 10px;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.task-actions a {
+    margin-right: 12px;
+}
+
+.delete-link {
+    color: #dc2626;
+}
+
+.button,
+button {
+    display: inline-block;
+    background: #263b60;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 12px 0;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+.empty-message {
+    color: #64748b;
+}
+
+.back-link {
+    margin-top: 22px;
+}
