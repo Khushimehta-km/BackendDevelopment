@@ -308,5 +308,311 @@ This example shows how PostgreSQL can store structured user information and flex
 
 Therefore, the choice depends on the application's requirements rather than one database being universally better than the other.
 
+---
 
+
+
+\## Part B — Practical Implementation
+
+
+
+\### 1. Create a Database
+
+
+
+```sql
+
+CREATE DATABASE jsonb\_assignment2;
+
+```
+
+
+
+\### 2. Connect to the Database
+
+
+
+```sql
+
+\\c jsonb\_assignment2
+
+```
+
+
+
+\### 3. Create a Products Table
+
+
+
+```sql
+
+CREATE TABLE products (
+
+&#x20;   id SERIAL PRIMARY KEY,
+
+&#x20;   name VARCHAR(100),
+
+&#x20;   price NUMERIC(10,2),
+
+&#x20;   attributes JSONB
+
+);
+
+```
+
+
+
+\### 4. Insert Sample Records
+
+
+
+```sql
+
+INSERT INTO products (name, price, attributes)
+
+VALUES
+
+('Laptop', 55000, '{"brand": "Dell", "ram": 16, "color": "Black"}'),
+
+('Shoes', 2500, '{"brand": "Nike", "size": 8, "color": "White"}'),
+
+('Phone', 30000, '{"brand": "Samsung", "storage": 128, "color": "Black"}');
+
+```
+
+
+
+\### 5. Display All Products
+
+
+
+```sql
+
+SELECT \* FROM products;
+
+
+
+\### 6. Demonstrate JSONB Operators
+
+
+
+\*\*A. Using `->` to extract a JSONB value\*\*
+
+
+
+```sql
+
+SELECT attributes->'brand'
+
+FROM products
+
+WHERE name = 'Laptop';
+
+```
+
+
+
+\*\*Output:\*\* `"Dell"`
+
+
+
+\*\*B. Using `->>` to extract a text value\*\*
+
+
+
+```sql
+
+SELECT attributes->>'brand'
+
+FROM products
+
+WHERE name = 'Laptop';
+
+```
+
+
+
+\*\*Output:\*\* `Dell`
+
+
+
+\*\*C. Using `@>` to search for a JSONB key-value pair\*\*
+
+
+
+```sql
+
+SELECT name
+
+FROM products
+
+WHERE attributes @> '{"ram": 16}';
+
+```
+
+
+
+\*\*Output:\*\* `Laptop`
+
+
+
+\*\*D. Using `?` to check whether a key exists\*\*
+
+
+
+```sql
+
+SELECT name
+
+FROM products
+
+WHERE attributes ? 'color';
+
+```
+
+
+
+\*\*Output:\*\* `Laptop`, `Shoes`, `Phone`
+
+### 7. Create a GIN Index on the JSONB Column
+
+
+
+```sql id="0x2pkq"
+
+CREATE INDEX idx\_products\_attributes
+
+ON products USING GIN (attributes);
+
+```
+
+
+
+\*\*Output:\*\*
+
+
+
+```text
+
+CREATE INDEX
+
+```
+
+
+
+\### 8. Test the JSONB Query with EXPLAIN ANALYZE
+
+
+
+```sql id="e9g2cb"
+
+EXPLAIN ANALYZE
+
+SELECT name
+
+FROM products
+
+WHERE attributes @> '{"ram": 16}';
+
+```
+
+
+
+This command displays the query execution plan and execution time. PostgreSQL may choose a sequential scan because the table contains only a few rows. This is normal.
+
+
+
+\### 9. Query Using a Regular Column
+
+
+
+```sql id="9g2cb"
+
+SELECT name
+
+FROM products
+
+WHERE price > 10000;
+
+```
+
+
+
+\*\*Expected Output:\*\* Laptop, Phone
+
+
+
+This query filters records using the `price` column. The GIN index on `attributes` does not directly help with this condition.
+
+### 7. Create a GIN Index on the JSONB Column
+
+
+
+```sql id="0x2pkq"
+
+CREATE INDEX idx\_products\_attributes
+
+ON products USING GIN (attributes);
+
+```
+
+
+
+\*\*Output:\*\*
+
+
+
+```text
+
+CREATE INDEX
+
+```
+
+
+
+\### 8. Test the JSONB Query with EXPLAIN ANALYZE
+
+
+
+```sql id="e9g2cb"
+
+EXPLAIN ANALYZE
+
+SELECT name
+
+FROM products
+
+WHERE attributes @> '{"ram": 16}';
+
+```
+
+
+
+This command displays the query execution plan and execution time. PostgreSQL may choose a sequential scan because the table contains only a few rows. This is normal.
+
+
+
+\### 9. Query Using a Regular Column
+
+
+
+```sql id="9g2cb"
+
+SELECT name
+
+FROM products
+
+WHERE price > 10000;
+
+```
+
+
+
+\*\*Expected Output:\*\* Laptop, Phone
+
+
+
+This query filters records using the `price` column. The GIN index on `attributes` does not directly help with this condition.
+
+```
 
