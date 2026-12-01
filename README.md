@@ -1,190 +1,125 @@
-# Backend Development
+# Backend Development Portfolio — Khushi Mehta
 
-Welcome to my **Backend Development** repository! This repository contains my coursework, practical laboratory experiments, assignments, theoretical tasks, and hands-on projects completed as part of my B.Tech Computer Science Engineering curriculum.
+A student portfolio and coursework index for my B.Tech Computer Science and Engineering Backend Development work. The site is built with **HTML5, CSS3 and vanilla JavaScript** and is designed for GitHub Pages.
 
-The purpose of this repository is to document my learning journey and maintain all backend development coursework in one organized place.
+🌐 **Live portfolio:** https://khushimehta-km.github.io/BackendDevelopment/
 
----
+📦 **Repository:** https://github.com/Khushimehta-km/BackendDevelopment
 
-## 📌 Table of Contents
+## About
 
-1. [About](#-about)
-2. [Repository Structure](#-repository-structure)
-3. [Assignments](#-assignments)
-4. [Laboratory Experiments](#-laboratory-experiments)
-5. [Theory](#-theory)
-6. [Docker Hands-On](#-docker-hands-on)
-7. [Technologies and Tools](#️-technologies-and-tools)
-8. [Learning Objectives](#-learning-objectives)
-9. [Author](#-author)
+This repository documents practical learning across server-side development, JavaScript, Python frameworks, databases, data validation, ORM, automated testing and Docker. The portfolio links to existing coursework files and folders; backend applications are presented as source code rather than falsely advertised as hosted live demos.
 
----
-
-## 📖 About
-
-This repository is maintained as part of my Backend Development course.
-
-It includes practical implementations and theoretical concepts related to:
-
-- Backend development fundamentals
-- Web application development
-- Server-side programming
-- APIs and database management
-- Docker and containerization
-- Development tools and workflows
-
-Each folder represents a different part of my coursework and practical learning.
-
----
-
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 BackendDevelopment/
-│
-├── ASSIGNMENT 1/
-│   └── Assignment files
-│
-├── LAB/
-│   └── Laboratory experiments
-│
-├── THEORY/
-│   └── Theory assignments and tasks
-│
-├── DOCKER HANDSON/
-│   │
-│   ├── DockerFile
-│   ├── Main.java
-│   │
-│   └── java-docker/
-│       ├── Dockerfile
-│       ├── Hello.java
-│       └── message.txt
-│
-└── README.md
+├── index.html                 # Responsive portfolio website
+├── .nojekyll                  # Serve static content without Jekyll/Liquid processing
+├── README.md                  # Repository overview and navigation
+├── ASSIGNMENT 1/               # My Notes (Node.js, Express, EJS, MongoDB)
+├── ASSIGNMENT 2/               # PostgreSQL JSONB assignment
+├── ASSIGNMENT 3/               # Group presentation (PPTX)
+├── DOCKER HANDSON/             # Java application containerization practical
+├── LAB/                        # Laboratory experiments
+│   ├── Exp1/                   # Unresolved legacy submodule reference (documented)
+│   ├── Exp5/                   # JavaScript arrays, objects and functions
+│   ├── Exp7&8/                 # HTML/JavaScript experiment file
+│   ├── Exp12A/                 # Node.js and Express practical
+│   ├── Exp12B/                 # Cookies and sessions
+│   ├── Exp13A/                 # Mongoose / MongoDB
+│   ├── Exp15A/                 # Django To-Do application
+│   └── Exp15B_Django_Todo/     # Django To-Do application
+└── THEORY/                     # Theory tasks, notes and assignments
+    ├── ORM/                    # SQLAlchemy ORM notes and models
+    ├── DataModelValidation/    # Mongoose validation
+    ├── LEC-44,45/              # Pytest and GitHub Actions CI
+    ├── Task/ and Task1–Task6/  # Practical theory tasks
+    └── ASSIGNMENT 2/           # PostgreSQL JSONB theory material
 ```
 
----
+> The LAB/Exp1 entry was stored as a Git submodule pointer without a corresponding `.gitmodules` URL. Its original contents cannot be retrieved from this repository. The pointer SHA is retained in `LAB/Exp1/README.md` for reference; restore the original source if its remote repository is available.
 
-## 📝 Assignments
+## Daily Log
 
-The `ASSIGNMENT 1` directory contains assignment work completed as part of the course.
+The portfolio's **Daily Log** section summarizes topics documented by the coursework:
 
-📁 [Open Assignment 1](https://github.com/Khushimehta-km/BackendDevelopment/tree/main/ASSIGNMENT%201)
+- JavaScript arrays, objects, functions and Node.js execution.
+- Express applications, EJS views, cookies and sessions.
+- MongoDB and Mongoose-backed data models.
+- Django To-Do application structure and CRUD concepts.
+- PostgreSQL JSONB operators and GIN indexing.
+- SQLAlchemy ORM and automated testing with Pytest/GitHub Actions.
 
----
+Entries are topic-based because the repository does not contain a dated daily journal. Add dated entries as new work is completed.
 
-## 🧪 Laboratory Experiments
+## Lab Experiments
 
-The `LAB` directory contains practical laboratory experiments and their implementations.
+| Experiment | Work | Repository |
+|---|---|---|
+| Exp1 | Legacy submodule reference; original content unavailable | [Open folder](LAB/Exp1/) |
+| Exp5 | JavaScript arrays, objects, functions and library utility | [README](LAB/Exp5/README.md) |
+| Exp7&8 | HTML/JavaScript experiment file | [experiment.html](LAB/Exp7%268/experiment.html) |
+| Exp12A | Node.js / Express and EJS views | [Folder](LAB/Exp12A/) |
+| Exp12B | Cookies and sessions | [Folder](LAB/Exp12B/) |
+| Exp13A | Mongoose / MongoDB | [Folder](LAB/Exp13A/) |
+| Exp15A | Django To-Do application | [Folder](LAB/Exp15A/) |
+| Exp15B | Django To-Do application | [Folder](LAB/Exp15B_Django_Todo/) |
 
-These experiments help develop hands-on understanding of backend development concepts and tools.
+## Theory Assignments & Tasks
 
-📁 [Explore Laboratory Experiments](https://github.com/Khushimehta-km/BackendDevelopment/tree/main/LAB)
+- [SQLAlchemy ORM](THEORY/ORM/README.md)
+- [Data Model Validation with Mongoose](THEORY/DataModelValidation/README.md)
+- [Pytest and GitHub Actions](THEORY/LEC-44,45/README.md)
+- [Theory Task 1](THEORY/Task1/)
+- [Theory Task 2](THEORY/Task2/)
+- [Theory Task 3](THEORY/Task3/)
+- [Theory Task 4](THEORY/Task4/)
+- [Theory Task 5](THEORY/Task5/)
+- [Theory Task 6](THEORY/Task6/)
+- [PostgreSQL JSONB theory material](THEORY/ASSIGNMENT%202/)
 
----
+## Assignments
 
-## 📚 Theory
+### Assignment 1 — My Notes
+A notes management application using Node.js, Express.js, EJS and MongoDB. It supports creating, viewing and deleting notes.
+- [Assignment folder](ASSIGNMENT%201/)
+- [Documentation](ASSIGNMENT%201/README.md)
 
-The `THEORY` directory contains theoretical assignments, tasks, and learning materials related to the course.
+### Assignment 2 — PostgreSQL JSONB
+Explores PostgreSQL as a relational and document-oriented database using JSONB, operators, GIN indexing and query analysis.
+- [Assignment folder](ASSIGNMENT%202/)
+- [Assignment report](ASSIGNMENT%202/Assignment%202%20PostgreSQL%20JSONB.md)
 
-📁 [Explore Theory](https://github.com/Khushimehta-km/BackendDevelopment/tree/main/THEORY)
+### Assignment 3 — Group Presentation
+- [PowerPoint presentation](ASSIGNMENT%203/group%204%20ppt%20(1).pptx)
 
----
+## Docker Practicals
 
-## 🐳 Docker Hands-On
+The `DOCKER HANDSON` folder contains a Java application packaged using a Dockerfile, Ubuntu 22.04 and OpenJDK 17.
+- [Docker practical folder](DOCKER%20HANDSON/)
+- [Practical README](DOCKER%20HANDSON/README.md)
+- [Java Docker project](DOCKER%20HANDSON/java-docker/)
 
-The `DOCKER HANDSON` directory contains practical work related to Docker and Dockerfile-based application containerization.
+## Technologies Used
 
-### Practical: Running a Java Application Using Dockerfile
+HTML5, CSS3, JavaScript, Node.js, Express.js, EJS, Python, Django, Flask, FastAPI, MongoDB, Mongoose, PostgreSQL, JSONB, SQLAlchemy, SQLite, Docker, Java, Pytest, Git, GitHub, GitHub Actions and Postman.
 
-**Objective:** To automate the creation of a Docker image and execute a Java application inside a Docker container.
+## Run Locally
 
-**Technologies Used:**
-- Docker
-- Ubuntu 22.04
-- OpenJDK 17
-- Java
+No build step or package installation is required for the portfolio itself.
 
-**Concepts Covered:**
+1. Clone the repository.
+2. Open `index.html` in a browser, or start a local static server from the repository root.
+3. Navigate using the top navigation bar.
 
-- Dockerfile creation and instructions
-- Base image selection using `FROM`
-- Installing dependencies using `RUN`
-- Setting working directories using `WORKDIR`
-- Copying files using `COPY`
-- Compiling Java applications inside Docker
-- Building Docker images
-- Running Docker containers
-- Overriding the default `CMD`
-- Docker image layers and caching
+## GitHub Pages Deployment
 
-**Project Files:**
+GitHub Pages is configured to publish from the `main` branch and repository root (`/`). The root-level `.nojekyll` file tells GitHub Pages to serve this static HTML portfolio without running Jekyll/Liquid transformations over coursework templates and code examples.
 
-| File | Description |
-|---|---|
-| Dockerfile | Defines the Docker image configuration |
-| Hello.java | Java application |
-| message.txt | Additional text file copied into the container |
-
-**Run the application:**
-
-```bash
-docker build -t java-app:1.0 .
-docker run --rm java-app:1.0
-```
-
-**Expected Output:**
-
-```text
-Hello from Dockerfile automation
-```
-
-📁 [View Docker Practical in this Repository](https://github.com/Khushimehta-km/BackendDevelopment/tree/main/DOCKER%20HANDSON/java-docker)
-
-🔗 [View Separate DOCKERHANDSON Repository](https://github.com/Khushimehta-km/DOCKERHANDSON)
-
----
-
-## 🛠️ Technologies and Tools
-
-The following technologies and tools are explored through coursework and practical implementations:
-
-- **Programming:** Java, JavaScript
-- **Web Development:** HTML, CSS
-- **Backend Development:** Node.js, Express.js
-- **Containerization:** Docker, Dockerfile, Ubuntu
-- **APIs:** REST APIs
-- **Databases:** Database fundamentals and connectivity
-- **Development Tools:** Git, GitHub, Postman
+**Published URL:** https://khushimehta-km.github.io/BackendDevelopment/
 
 ---
 
-## 🎯 Learning Objectives
-
-Through this coursework, I aim to develop an understanding of:
-
-- Backend development fundamentals
-- Client-server architecture
-- Server-side programming
-- REST API development
-- Database connectivity and management
-- Authentication and authorization
-- Backend security concepts
-- Application containerization
-- Version control using Git and GitHub
-- Application deployment and management
-
----
-
-## 👩‍💻 Author
-
-**Khushi Mehta**
-
-B.Tech – Computer Science Engineering
-
-GitHub: [@Khushimehta-km](https://github.com/Khushimehta-km)
-
----
-
-⭐ This repository is continuously updated as I learn, practice, and explore new concepts in Backend Development.
+**Khushi Mehta** · B.Tech Computer Science & Engineering  
+[GitHub Profile](https://github.com/Khushimehta-km)
